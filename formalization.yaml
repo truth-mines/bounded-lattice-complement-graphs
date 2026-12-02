@@ -1,0 +1,180 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: Complement Graphs of Bounded Lattices
+  description: >-
+    Lean 4.35.0 formalization resolving the C_5 connected-component open question from the
+    Conclusion of Joel Kuperman and Pedro Sánchez Terraf (The associative-poset point of view on
+    right regular bands, arXiv:2511.05721). Proves that every nonempty connected simple graph
+    (finite or infinite) occurs as a non-extremal connected component of the complement graph of a
+    complete bounded lattice (finite whenever the graph is finite), and proves a sharp
+    triangle-free complement obstruction showing that no bounded lattice has non-extremal
+    complement graph isomorphic to (C_{2k+1})^c for k >= 2, including C_5. All 10 compared theorems
+    use only the three standard Lean axioms (propext, Classical.choice, Quot.sound) with no sorry
+    and no native_decide.
+  authors:
+  - tomato414941
+  license: MIT
+  responsible_maintainers:
+  - tomato414941
+classification:
+  arxiv:
+  - math.LO
+  - math.CO
+  msc2020:
+  - 06B05
+  - 06B23
+  - 05C62
+  - 05C75
+sources:
+- title: >-
+    Universal connected-component realization and triangle-free complement obstruction for bounded
+    lattices
+  type: original-proof
+  relationship: other
+  note: >-
+    Self-contained Lean 4.35.0 proof settling the C_5-component open question from the Conclusion
+    of Kuperman and Sánchez Terraf (arXiv:2511.05721) by proving that every nonempty connected
+    simple graph occurs as a non-extremal connected component of complementGraph L for a complete
+    bounded lattice L (finite whenever V is finite), constructed via the Dedekind-MacNeille
+    completion of a five-layer poset, together with the triangle-free comparability theorem and
+    odd-cycle whole-graph obstruction. Prior-art checks on 2026-12-02 across arXiv, OpenAlex,
+    GitHub, Palomar, and LeftToSolve found Kuperman and Sánchez Terraf (arXiv:2511.05721) with no
+    prior Lean formalization of these theorems; global novelty beyond searched indexed sources as
+    of 2026-12-02 is not claimed.
+- title: The associative-poset point of view on right regular bands
+  authors:
+  - Joel Kuperman
+  - Pedro Sánchez Terraf
+  id: https://arxiv.org/abs/2511.05721
+  type: paper
+  location: Conclusion, arXiv:2511.05721 (November 2025; v2 January 2026)
+  relationship: background
+  note: >-
+    Asks which graphs lie in the class K_R of complement graphs (L, C) of bounded lattices, notes
+    that the pentagon C_5 cannot be obtained as a whole non-extremal complement graph, and leaves
+    open whether C_5 occurs as a connected component of a graph in K_R. Here
+    boundedLattice_complementComponent_classification and pentagonGraph_component_realization
+    settle the connected-component question affirmatively for every nonempty connected simple graph
+    (finite or infinite), while boundedLattice_triangleFree_complement_obstruction establishes a
+    general whole-graph obstruction for all triangle-free complements (including C_5 and
+    (C_{2k+1})^c for k >= 2).
+- title: Partially ordered sets
+  authors:
+  - H. M. MacNeille
+  id: https://doi.org/10.1090/S0002-9947-1937-1501929-X
+  type: paper
+  location: Transactions of the American Mathematical Society, vol. 42, pp. 416-460 (1937)
+  relationship: background
+  note: >-
+    Introduces the Dedekind-MacNeille completion of a poset by cuts, formalized directly in
+    UniversalRealization.lean as MacNeilleLattice to obtain a complete bounded lattice from the
+    five-layer poset LayeredVertex graph.
+related_formalizations:
+- id: https://github.com/tomato414941/truth-mines/tree/b854af3893bfa029ee7f94d66286dd67456331d8/TruthMines/BoundedLatticeComplementGraphs
+  relationship: adapts
+  note: >-
+    Initial Lean 4.33.1 formalization in the truth-mines repository (snapshot
+    b854af3893bfa029ee7f94d66286dd67456331d8) from which this standalone Lean 4.35.0
+    module-system package was extracted and adapted for Palomar Comparator verification.
+status:
+  scope: >-
+    Complete sorry-free Lean 4.35.0 formalization of all 10 compared theorems in Challenge.lean
+    using only standard axioms [propext, Classical.choice, Quot.sound]. Covers extremal component
+    isolation in bounded-lattice complement graphs, universal connected-component realization for
+    arbitrary nonempty connected simple graphs via complete bounded lattices (finite when the input
+    graph is finite), explicit finite pentagon C_5 realization, the triangle-free non-complement
+    comparability theorem, odd-cycle connectivity, triangle-freeness, and non-comparability, and
+    the sharp odd-cycle and pentagon whole-graph obstructions.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    tool_setup: >-
+      AI-assisted proof construction, Lean 4 formalization, automated verification and audits, and
+      port to standalone Lean 4.35.0 module syntax under human supervision.
+  notes: >-
+    Initial proof development, Lean 4 formalization, and automated verification were carried out
+    under supervision of tomato414941 (upstream snapshot b854af3893bfa029ee7f94d66286dd67456331d8),
+    then extracted and ported to standalone Lean 4.35.0 module syntax for Palomar Comparator
+    verification.
+fidelity:
+  divergences: >-
+    In arXiv:2511.05721, the class K_R consists of all complement graphs (L, C) of bounded
+    lattices where C is the complement relation on all of L. For every nontrivial bounded lattice,
+    IsCompl x y implies x != y, so complementGraph L matches (L, C) exactly and {bot, top} forms
+    an isolated K_2 component disjoint from nonExtremalComplementGraph L. For the trivial
+    one-element bounded lattice (bot = top), C has a self-loop on the single element that Lean's
+    irreflexive SimpleGraph omits; the universal realization always constructs a nontrivial
+    complete bounded lattice, and the whole-graph obstruction is stated on
+    nonExtremalComplementGraph L (which is empty on the one-element lattice, so the obstruction
+    holds for all bounded lattices). Characterizing all whole graphs in K_R without isolated
+    vertices remains open in general.
+review:
+  status: agent-reviewed
+  reviewers:
+  - Automated mathematical fidelity and Lean hygiene audit
+  - Standalone packaging, axiom, and Palomar Comparator verification
+  notes: >-
+    No independent human peer review has been performed yet; tomato414941 supervised the workflow
+    as responsible author and maintainer. All 10 compared theorems are checked by Lean 4.35.0 and
+    verified by Palomar Comparator.
+alignment:
+  namespace: BoundedLatticeComplementGraphs
+  statements:
+  - source: Isolation of extremal elements from non-extremal complement components
+    lean: BoundedLatticeComplementGraphs.extremal_notMem_component_of_ne_extremal
+    module: Challenge
+    status: proved
+    note: Proves that the connected component of a non-extremal vertex in complementGraph L contains neither bot nor top.
+  - source: Universal connected-component classification for bounded-lattice complement graphs
+    lean: BoundedLatticeComplementGraphs.boundedLattice_complementComponent_classification
+    module: Challenge
+    status: proved
+    note: "Proves every nonempty connected simple graph (V : Type u) occurs as a non-extremal connected component of complementGraph L for a complete bounded lattice L, finite whenever Finite V."
+  - source: Explicit finite pentagon component realization (arXiv:2511.05721 Conclusion)
+    lean: BoundedLatticeComplementGraphs.pentagonGraph_component_realization
+    module: Challenge
+    status: proved
+    note: Proves there exists a finite complete bounded lattice L having pentagonGraph (C_5) as a non-extremal connected component of complementGraph L.
+  - source: Triangle-free non-complement comparability theorem
+    lean: BoundedLatticeComplementGraphs.nonExtremalComplementGraph_compl_adj_iff_comparable
+    module: Challenge
+    status: proved
+    note: Proves that if (nonExtremalComplementGraph L)^c is triangle-free then it coincides with the strict-order comparability graph on NonExtremal L.
+  - source: Connectedness of odd cycles
+    lean: BoundedLatticeComplementGraphs.oddCycleGraph_connected
+    module: Challenge
+    status: proved
+    note: Proves oddCycleGraph halfLen is connected for every halfLen >= 1.
+  - source: Triangle-freeness of odd cycles of length at least 5
+    lean: BoundedLatticeComplementGraphs.oddCycleGraph_isTriangleFree
+    module: Challenge
+    status: proved
+    note: Proves oddCycleGraph halfLen is triangle-free for every halfLen >= 2.
+  - source: Non-comparability of odd cycles of length at least 5
+    lean: BoundedLatticeComplementGraphs.oddCycleGraph_not_comparability
+    module: Challenge
+    status: proved
+    note: Proves oddCycleGraph halfLen is not the comparability graph of any transitive relation for halfLen >= 2.
+  - source: Sharp odd-cycle complement whole-graph obstruction
+    lean: BoundedLatticeComplementGraphs.not_nonExtremalComplementGraph_iso_oddCycle_compl
+    module: Challenge
+    status: proved
+    note: Proves no bounded lattice L has nonExtremalComplementGraph L isomorphic to (oddCycleGraph halfLen)^c for halfLen >= 2.
+  - source: Pentagon whole-graph obstruction
+    lean: BoundedLatticeComplementGraphs.not_nonExtremalComplementGraph_iso_pentagon
+    module: Challenge
+    status: proved
+    note: Proves no bounded lattice L has nonExtremalComplementGraph L isomorphic to pentagonGraph (C_5).
+  - source: Bundled triangle-free complement obstruction
+    lean: BoundedLatticeComplementGraphs.boundedLattice_triangleFree_complement_obstruction
+    module: Challenge
+    status: proved
+    note: "Packages triangle-free comparability, the odd-cycle complement obstruction for halfLen >= 2, and the pentagon whole-graph obstruction for every bounded lattice L : Type u."
+acknowledgements: Mathlib and the Lean 4 toolchain (Lean, Lake, Comparator).

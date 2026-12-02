@@ -1,0 +1,39 @@
+{
+  "title": "Complement Graphs of Bounded Lattices (Lean 4)",
+  "description": "Machine-checked Lean 4.35.0 formalization resolving the C_5 connected-component open question from the Conclusion of Joel Kuperman and Pedro Sánchez Terraf (The associative-poset point of view on right regular bands, arXiv:2511.05721). Proves that every nonempty connected simple graph (finite or infinite) occurs as a non-extremal connected component of the complement graph of a complete bounded lattice (finite whenever the graph is finite) via a five-layer Dedekind-MacNeille construction, and proves a sharp triangle-free complement obstruction ruling out (C_{2k+1})^c for k >= 2 (including C_5) as the whole non-extremal complement graph of any bounded lattice. Verified in Lean 4 using only the three standard axioms (propext, Classical.choice, Quot.sound) with no sorry and no native_decide.",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "tomato414941"
+    }
+  ],
+  "keywords": [
+    "Lean 4",
+    "formal verification",
+    "bounded lattice",
+    "complement graph",
+    "Dedekind-MacNeille completion",
+    "connected components",
+    "comparability graph",
+    "odd cycle",
+    "pentagon graph"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://arxiv.org/abs/2511.05721",
+      "relation": "cites",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.48550/arXiv.2511.05721",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1090/S0002-9947-1937-1501929-X",
+      "relation": "cites",
+      "scheme": "doi"
+    }
+  ]
+}

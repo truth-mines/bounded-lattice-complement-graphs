@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "BoundedLatticeComplementGraphs.extremal_notMem_component_of_ne_extremal",
+    "BoundedLatticeComplementGraphs.boundedLattice_complementComponent_classification",
+    "BoundedLatticeComplementGraphs.pentagonGraph_component_realization",
+    "BoundedLatticeComplementGraphs.nonExtremalComplementGraph_compl_adj_iff_comparable",
+    "BoundedLatticeComplementGraphs.oddCycleGraph_connected",
+    "BoundedLatticeComplementGraphs.oddCycleGraph_isTriangleFree",
+    "BoundedLatticeComplementGraphs.oddCycleGraph_not_comparability",
+    "BoundedLatticeComplementGraphs.not_nonExtremalComplementGraph_iso_oddCycle_compl",
+    "BoundedLatticeComplementGraphs.not_nonExtremalComplementGraph_iso_pentagon",
+    "BoundedLatticeComplementGraphs.boundedLattice_triangleFree_complement_obstruction"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
